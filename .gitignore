@@ -12,3 +12,4 @@ tools/registry.json
 
 desktop/node_modules/
 .jwt_secret.pem
+.cloud-attachments/imported-conversation-368e319ec5aa62573d3e10aeef12fd22d1806253968926493c1a9cb1f23a43be.json
