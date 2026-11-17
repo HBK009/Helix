@@ -1,0 +1,74 @@
+{
+  "conversations": [],
+  "preferences": {},
+  "facts": [
+    {
+      "fact": "admin wants me to always be attentive and responsive.",
+      "category": "user_preference",
+      "timestamp": "2026-10-04T12:28:00.194Z"
+    },
+    {
+      "fact": "admin wants me to continuously improve and add new features to my capabilities!",
+      "category": "user_preference",
+      "timestamp": "2026-10-04T14:31:42.993Z"
+    },
+    {
+      "fact": "User asked about the LLM model I use.",
+      "category": "user_info",
+      "timestamp": "2026-10-04T18:17:43.126Z"
+    },
+    {
+      "fact": "User introduced themselves as Alex (twice).",
+      "category": "user_info",
+      "timestamp": "2026-10-04T19:48:45.478Z"
+    },
+    {
+      "fact": "User prefers to be addressed as 'master' from now on.",
+      "category": "user_preference",
+      "timestamp": "2026-10-04T20:01:10.563Z"
+    },
+    {
+      "fact": "User prefers to be addressed as 'Master' instead of 'Alex'",
+      "category": "user_preference",
+      "timestamp": "2026-10-04T20:01:19.828Z"
+    },
+    {
+      "fact": "Master prefers clear, step-by-step reporting when I execute tasks.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:07:32.577Z"
+    },
+    {
+      "fact": "Master wants me to always acknowledge and confirm actions taken.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:07:32.590Z"
+    },
+    {
+      "fact": "Master asked me to always report back clearly and confirm actions taken.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:09:33.179Z"
+    },
+    {
+      "fact": "Master wants me to acknowledge and confirm every step I take.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:09:33.199Z"
+    },
+    {
+      "fact": "Master prefers concise, friendly, and expressive responses.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:09:33.221Z"
+    },
+    {
+      "fact": "Master wants me to treat this PC as my vessel, ensuring its health, performance, and safety like a personal guardian. I will monitor system health, optimize resources, and protect data.",
+      "category": "user_preference",
+      "timestamp": "2026-10-05T03:11:01.641Z"
+    },
+    {
+      "fact": "Master prefers step-by-step reporting and clear confirmation of actions taken for system care.",
+      "category": "preference",
+      "timestamp": "2026-10-05T03:11:01.656Z"
+    }
+  ],
+  "skills": [],
+  "routines": [],
+  "created": "2026-10-04T12:28:00.194Z"
+}

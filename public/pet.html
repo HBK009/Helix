@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Helix loads only local assets. file: is allowed in media-src because the
+    Kokoro TTS engine writes a .wav to the temp folder and the renderer plays it
+    from a file:// URL. blob: is allowed in connect-src because the humanoid body
+    decodes its own textures: a VRM carries them inside the file, and the model
+    loader reads them through blob URLs it creates from those bytes, never from a
+    remote origin. No remote origin is used by this bubble.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file: blob: data:; img-src 'self' data: file: blob:; connect-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <title>Helix Pet</title>
+  <link rel="stylesheet" href="pet.css">
+  <link rel="stylesheet" href="avatars.css">
+</head>
+<body>
+  <!--
+    The Electron window is larger than the avatar so the speech bubble and the
+    options menu have room to render. Only the parts that are actually visible
+    take pointer events; the transparent padding must let desktop clicks pass
+    through, which the main process toggles via pet-set-interactive.
+  -->
+  <div class="pet-root">
+
+    <!-- Small speech bubble. Shown ONLY while Helix is responding. -->
+    <div class="pet-speech" id="petSpeech" aria-live="polite">
+      <span class="pet-speech-tail"></span>
+      <div class="pet-speech-text" id="petSpeechText"></div>
+    </div>
+
+    <!-- Options shown when the avatar is clicked. Nothing opens until picked.
+         These six are the DEFAULT set, which is why they are written out here: the
+         page has to show something before the settings have loaded. From then on
+         public/pet.js rebuilds this list from pet.menu, which the user chooses and
+         orders in Settings > Avatar. The catalogue behind it is PET_MENU in
+         backend/settings.js; a test asserts these six match DEFAULT_PET_MENU. -->
+    <div class="pet-options" id="petOptions" role="menu">
+      <div class="pet-options-title">What should I do?</div>
+      <button class="pet-option" id="optDesktop" data-action="desktop" role="menuitem"><span>🖥️</span> Open desktop</button>
+      <button class="pet-option" id="optChat"   data-action="chat"    role="menuitem"><span>💬</span> Quick chat</button>
+      <button class="pet-option" id="optTalk"   data-action="talk"    role="menuitem"><span>🎤</span> Talk to me</button>
+      <button class="pet-option" id="optSettings" data-action="settings" role="menuitem"><span>⚙️</span> Settings</button>
+      <button class="pet-option" id="optHide"   data-action="hide"    role="menuitem"><span>🙈</span> Hide me</button>
+      <button class="pet-option danger" id="optQuit" data-action="quit" role="menuitem"><span>👋</span> Quit</button>
+    </div>
+
+    <!-- Tiny settings panel, toggled from the options menu. -->
+    <div class="pet-settings" id="petSettings" role="dialog" aria-label="Settings">
+      <div class="pet-settings-title">Settings</div>
+      <label class="pet-toggle">
+        <input type="checkbox" id="setSpeak" checked>
+        <span>Speak replies 🔊</span>
+      </label>
+      <label class="pet-toggle">
+        <input type="checkbox" id="setWander" checked>
+        <span>Wander when idle 🫧</span>
+      </label>
+      <label class="pet-toggle">
+        <input type="checkbox" id="setMoodLabel" checked>
+        <span>Show mood label 💭</span>
+      </label>
+      <button class="pet-settings-close" id="setAll">All settings…</button>
+      <button class="pet-settings-close" id="setClose">Done</button>
+    </div>
+
+    <!-- Avatar-only bubble. The rest of the window is transparent. -->
+    <div class="pet-stage" id="petBubble">
+      <!-- Helix's humanoid body, drawn here when that form is chosen for the desktop
+           (public/humanoid.js is added on demand; see pet.js). Empty until then. -->
+      <div class="pet-form" id="petForm" aria-hidden="true"></div>
+      <div class="avatar-art" id="petArt" data-avatar-art data-state-from=".pet-face"></div>
+      <div class="pet-face">
+        <div class="eyes">
+          <div class="eye" id="eyeLeft"></div>
+          <div class="eye" id="eyeRight"></div>
+        </div>
+        <div class="mouth" id="mouth"></div>
+        <div class="blush"></div>
+        <span class="pet-emoji" id="petExpression">😊</span>
+      </div>
+
+      <div class="pet-mood" id="petMood">Ready!</div>
+
+      <button class="pet-mic" id="petMic" title="Talk to Helix" aria-label="Talk to Helix">
+        <span class="pet-mic-icon">🎤</span>
+        <span class="pet-mic-ring"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="avatars.js"></script>
+  <script src="network.js"></script>
+  <script src="voiceagent.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>

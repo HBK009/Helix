@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <title>Helix Settings</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="avatars.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="sidebar" id="tabs" role="tablist" aria-label="Settings sections">
+      <div class="brand">✨ Helix <small>Settings</small></div>
+      <button class="tab active" data-tab="general" role="tab">🏠 General</button>
+      <button class="tab" data-tab="avatar" role="tab">🎭 Avatar</button>
+      <button class="tab" data-tab="voice" role="tab">🎤 Voice &amp; AI</button>
+      <button class="tab" data-tab="memory" role="tab">🧠 Memory</button>
+      <button class="tab" data-tab="safety" role="tab">🛡️ Safety &amp; tools</button>
+    </nav>
+
+    <main class="content">
+      <!-- General -->
+      <section class="panel active" id="panel-general" role="tabpanel">
+        <h1>General</h1>
+        <div class="card">
+          <label class="row"><span class="label">Bot name<small>Shown in the chat window and used in its personality</small></span>
+            <input type="text" id="botName" data-setting="botName" maxlength="24" spellcheck="false"></label>
+          <label class="row"><span class="label">Theme<small>Light, dark, or follow Windows</small></span>
+            <select id="theme" data-setting="ui.theme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Match Windows</option></select></label>
+          <label class="row"><span class="label">Keep chat window on top<small>The chat window floats above other windows</small></span>
+            <input type="checkbox" class="switch" data-setting="ui.alwaysOnTop"></label>
+          <label class="row"><span class="label">Start Helix when I sign in<small>Windows only</small></span>
+            <input type="checkbox" class="switch" data-setting="startup.launchAtLogin"></label>
+        </div>
+        <div class="card">
+          <div class="row"><span class="label">Helix Desktop<small>The full workspace: chat, voice, vision, files, memory and more</small></span>
+            <button class="btn" id="btnDesktop">Open desktop</button></div>
+          <label class="row"><span class="label">Open the desktop when Helix starts</span><input type="checkbox" class="switch" data-setting="startup.openDesktop"></label>
+          <div class="row"><span class="label">Desktop shortcut<small>Adds a Helix icon (with the bot) to your desktop</small></span>
+            <button class="btn" id="btnShortcut">Create shortcut</button></div>
+          <div class="row"><span class="label">Data folder<small>Memory, chat history, logs</small></span>
+            <button class="btn" id="btnData">Open folder</button></div>
+        </div>
+        <p class="foot" id="aboutLine"></p>
+      </section>
+
+      <!-- Avatar -->
+      <section class="panel" id="panel-avatar" role="tabpanel">
+        <h1>Avatar</h1>
+        <div class="avatar-grid" id="avatarGrid"></div>
+        <div class="card preview-card">
+          <div class="preview-stage"><div id="bigPreview" data-avatar-art data-mood="happy"></div></div>
+          <div class="chips" id="moodChips"></div>
+        </div>
+        <div class="card">
+          <label class="row"><span class="label">Speak replies out loud</span><input type="checkbox" class="switch" data-setting="pet.speakReplies"></label>
+          <label class="row"><span class="label">Wander the desktop when idle</span><input type="checkbox" class="switch" data-setting="pet.wanderIdle"></label>
+          <label class="row"><span class="label">Show mood label under the bot</span><input type="checkbox" class="switch" data-setting="pet.showMoodLabel"></label>
+        </div>
+        <div class="card">
+          <div class="row col"><span class="label">Click menu choices<small>Choose which items appear and drag to reorder. At least one must remain.</small></span>
+            <div class="menu-list" id="petMenuList"></div>
+            <div class="row"><span></span><button class="btn" id="btnPetMenuReset">Reset to default</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Voice & AI -->
+      <section class="panel" id="panel-voice" role="tabpanel">
+        <h1>Voice &amp; AI</h1>
+        <div class="card">
+          <label class="row"><span class="label">Speaking voice<small>Kokoro voices, used for spoken replies</small></span>
+            <select id="kokoroVoice" data-setting="voice.kokoroVoice"></select></label>
+          <label class="row col"><span class="label">Wake phrases<small>One per line. Say any of them to wake Helix.</small></span>
+            <textarea id="wakeWords" rows="4" spellcheck="false"></textarea></label>
+          <div class="row"><span></span><button class="btn" id="btnWake">Save wake phrases</button></div>
+        </div>
+        <div class="card">
+          <label class="row"><span class="label">Chat model<small>Used for answers and tool calls</small></span>
+            <input type="text" id="model" data-setting="model" spellcheck="false"></label>
+          <label class="row"><span class="label">Vision model<small>Used when Helix looks at your screen</small></span>
+            <input type="text" id="visionModel" data-setting="visionModel" spellcheck="false"></label>
+          <label class="row"><span class="label">Use the local model<small>Offline llama.cpp model instead of the cloud</small></span>
+            <input type="checkbox" class="switch" data-setting="useLocalLlm"></label>
+        </div>
+        <div class="card">
+          <div class="row"><span class="label">API keys<small>Keys live in the <code>.env</code> file next to Helix. They are never shown here.</small></span>
+            <span class="keys" id="keyStatus"></span></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Online voice</h2>
+          <label class="row"><span class="label">Provider<small>Speaks replies with a cloud voice instead of the local one</small></span>
+            <select id="cloudProvider" data-setting="voice.cloud.provider">
+              <option value="">Off (system voice, then Kokoro)</option>
+              <option value="fish">Fish Audio</option>
+              <option value="groq">Groq</option>
+              <option value="openai">OpenAI</option>
+              <option value="custom">Custom (OpenAI-compatible)</option>
+            </select></label>
+          <label class="row"><span class="label">Voice<small>A voice name, or a Fish Audio model id</small></span>
+            <input type="text" id="cloudVoice" data-setting="voice.cloud.voice" placeholder="leave blank for the provider default" spellcheck="false"></label>
+          <label class="row"><span class="label">Model<small>Optional; each provider has a default</small></span>
+            <input type="text" id="cloudModel" data-setting="voice.cloud.model" spellcheck="false"></label>
+          <label class="row"><span class="label">Custom base URL<small>Used only by the custom endpoint</small></span>
+            <input type="text" id="cloudBaseUrl" data-setting="voice.cloud.baseUrl" placeholder="https://host/v1" spellcheck="false"></label>
+          <div class="row"><span class="label">Voice provider keys<small>Stored in .env, never shown</small></span>
+            <span class="keys" id="cloudKeyStatus"></span></div>
+          <div class="row"><span class="label">Add a key<small>Only the provider you use needs one</small></span>
+            <select id="cloudKeyProvider"></select>
+            <input type="password" id="cloudKeyValue" placeholder="paste key" spellcheck="false">
+            <button class="btn" id="btnCloudKey">Save key</button></div>
+          <div class="row"><span class="label">Try it<small>Speaks one line with the chosen voice</small></span>
+            <button class="btn" id="btnCloudTest">Speak test</button></div>
+        </div>
+      </section>
+
+      <!-- Memory -->
+      <section class="panel" id="panel-memory" role="tabpanel">
+        <h1>Memory</h1>
+        <div class="card">
+          <label class="row"><span class="label">Learn about me automatically<small>Helix keeps lasting facts (preferences, projects, tools you use) from what you say. Never from web pages.</small></span>
+            <input type="checkbox" class="switch" data-setting="learning.enabled"></label>
+        </div>
+        <div class="list-head"><span id="memCount">0 things remembered</span>
+          <button class="btn danger" id="btnForgetAll">Forget everything</button></div>
+        <div class="list" id="memList"></div>
+      </section>
+
+      <!-- Safety & tools -->
+      <section class="panel" id="panel-safety" role="tabpanel">
+        <h1>Safety &amp; tools</h1>
+        <div class="card">
+          <label class="row"><span class="label">Strict mode<small>Ask before every action that changes something, even routine ones</small></span>
+            <input type="checkbox" class="switch" data-setting="safety.strict"></label>
+        </div>
+        <div class="list-head"><span id="toolCount">Custom tools</span></div>
+        <div class="list" id="toolList"></div>
+        <div class="list-head"><span>Recent activity</span><button class="btn" id="btnRefreshAudit">Refresh</button></div>
+        <div class="list" id="auditList"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="avatars.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

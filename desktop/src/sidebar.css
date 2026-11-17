@@ -1,0 +1,74 @@
+/* Collapsible sidebar (from the original AURA design) */
+        .sidebar-toggle {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          opacity: 0;
+          pointer-events: none;
+        }
+        .sidebar-collapse-control {
+          position: absolute;
+          z-index: 3;
+          top: 10px;
+          right: -13px;
+          display: grid;
+          width: 26px;
+          height: 26px;
+          place-items: center;
+          border: 1px solid #274468;
+          border-radius: 50%;
+          background: #0e1a2e;
+          color: #4cc2ff;
+          box-shadow: 0 4px 14px #0008, 0 0 10px #1f8fd022;
+          cursor: pointer;
+          transition: transform .22s, color .22s, border-color .22s, background .22s;
+        }
+        .sidebar-collapse-control:hover {
+          color: #fff;
+          border-color: #4cc2ff;
+          background: #12233c;
+          transform: scale(1.08);
+        }
+        .sidebar-collapse-control:active { transform: scale(.92); }
+        .sidebar-collapse-control span::before {
+          content: "‹";
+          display: block;
+          margin-top: -2px;
+          font-size: 20px;
+          line-height: 1;
+        }
+        .sidebar-toggle:focus-visible + .sidebar-collapse-control {
+          outline: 2px solid #4cc2ff;
+          outline-offset: 2px;
+        }
+        .app-shell,
+        .app-shell .topbar,
+        .app-shell .sidebar,
+        .app-shell .main,
+        .app-shell .command-dock {
+          transition: width .32s cubic-bezier(.2,.8,.2,1),
+                      left .32s cubic-bezier(.2,.8,.2,1),
+                      grid-template-columns .32s cubic-bezier(.2,.8,.2,1);
+        }
+        .app-shell:has(.sidebar-toggle:not(:checked)) { --side: 62px; }
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar .workspace-label,
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar nav button span,
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar .health,
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar .profile div,
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar .profile i {
+          display: none;
+        }
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar nav button {
+          justify-content: center;
+          padding-inline: 0;
+        }
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar .profile {
+          justify-content: center;
+        }
+        .app-shell:has(.sidebar-toggle:not(:checked)) .sidebar-collapse-control span::before {
+          content: "›";
+        }
+        @media (max-width: 900px) {
+          .sidebar-collapse-control { display: none; }
+        }
+      

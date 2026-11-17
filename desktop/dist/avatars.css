@@ -1,0 +1,125 @@
+/* Helix avatars: colours, expressions and animation for the SVG avatars.
+   State arrives as data-mood / data-talking on the host element (see avatars.js). */
+
+[data-avatar-art] { --glow: #5ef2ff; pointer-events: none; }
+[data-avatar-art][data-mood="happy"]     { --glow: #5ef2ff; }
+[data-avatar-art][data-mood="thinking"]  { --glow: #ffc857; }
+[data-avatar-art][data-mood="excited"]   { --glow: #ff6bd6; }
+[data-avatar-art][data-mood="listening"] { --glow: #7dffb2; }
+[data-avatar-art][data-mood="working"]   { --glow: #ffa24d; }
+[data-avatar-art][data-mood="done"]      { --glow: #7dff9b; }
+[data-avatar-art][data-mood="confused"]  { --glow: #c3a6ff; }
+[data-avatar-art][data-mood="error"]     { --glow: #ff5d6c; }
+[data-avatar-art][data-mood="sleepy"]    { --glow: #6f86c9; }
+
+.av-svg { display: block; width: 100%; height: 100%; overflow: visible; color: var(--glow); }
+.av-body { animation: av-float 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes av-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.av-stroke { fill: none; stroke: var(--glow); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.av-stroke.thin { stroke-width: 1.4; opacity: 0.7; }
+.av-fx .fx { opacity: 0; fill: var(--glow); font: 700 13px system-ui, sans-serif; }
+
+/* ═════ Bolt (robot) ═════ */
+.av-bolt .av-visor { stroke: var(--glow); filter: drop-shadow(0 0 3px var(--glow)); }
+.av-bolt .av-eye { fill: var(--glow); filter: drop-shadow(0 0 3px var(--glow)); transform-box: fill-box; transform-origin: center; animation: bolt-blink 4.6s infinite; }
+@keyframes bolt-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+.av-bolt .av-orb, .av-bolt .av-chest, .av-bolt .av-ear-led { fill: var(--glow); filter: drop-shadow(0 0 3px var(--glow)); }
+.av-bolt .av-orb { animation: bolt-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bolt-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.7; } }
+.av-bolt .av-scan { fill: var(--glow); opacity: 0; }
+.av-bolt .av-mouth { stroke-width: 3; }
+.av-bolt .av-eyes { transition: transform 0.25s ease; transform-box: fill-box; transform-origin: center; }
+
+/* mood: happy is the default look. */
+[data-mood="excited"] .av-bolt .eyes-normal, [data-mood="done"] .av-bolt .eyes-normal,
+[data-mood="error"] .av-bolt .eyes-normal, [data-mood="sleepy"] .av-bolt .eyes-normal { display: none; }
+[data-mood="excited"] .av-bolt .eyes-happy, [data-mood="done"] .av-bolt .eyes-happy { display: inline; }
+[data-mood="error"] .av-bolt .eyes-x { display: inline; }
+[data-mood="sleepy"] .av-bolt .eyes-line { display: inline; }
+[data-mood="excited"] .av-bolt .av-mouth { d: path("M52 65Q60 75 68 65"); }
+[data-mood="done"] .av-bolt .av-mouth { d: path("M52 66Q60 73 68 66"); }
+[data-mood="thinking"] .av-bolt .av-mouth, [data-mood="sleepy"] .av-bolt .av-mouth { d: path("M55 68H65"); }
+[data-mood="error"] .av-bolt .av-mouth { d: path("M53 70Q60 64 67 70"); }
+[data-mood="confused"] .av-bolt .av-mouth { d: path("M53 68Q57 65 60 68T67 68"); }
+[data-mood="thinking"] .av-bolt .av-eyes { transform: translate(3px, -3px); }
+[data-mood="listening"] .av-bolt .av-eyes { transform: scale(1.18); }
+[data-mood="working"] .av-bolt .av-eye { transform: scaleY(0.6); animation: none; }
+[data-mood="working"] .av-bolt .av-scan { opacity: 0.35; animation: bolt-scan 1.1s linear infinite; }
+@keyframes bolt-scan { from { transform: translateX(0); } to { transform: translateX(120px); } }
+[data-mood="confused"] .av-bolt .av-eye-r { transform: scale(0.6); animation: none; }
+[data-mood="confused"] .av-bolt .av-body { animation: bolt-tilt 2.4s ease-in-out infinite; }
+@keyframes bolt-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(3deg); } }
+[data-mood="error"] .av-bolt .av-body { animation: av-shake 0.5s ease-in-out 2; }
+@keyframes av-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+[data-mood="excited"] .av-bolt .av-body { animation: av-hop 0.7s ease-in-out infinite; }
+@keyframes av-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+[data-mood="sleepy"] .av-bolt .av-visor, [data-mood="sleepy"] .av-bolt .av-orb { opacity: 0.55; }
+[data-mood="sleepy"] .av-bolt .av-body { animation-duration: 6s; }
+[data-mood="listening"] .av-bolt .av-ear-led { animation: bolt-pulse 0.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+[data-talking="1"] .av-bolt .av-mouth { animation: bolt-talk 0.28s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bolt-talk { from { transform: scaleY(0.4); } to { transform: scaleY(2.4); } }
+
+/* ═════ Nova (AI core) ═════ */
+.av-nova .nova-iris { fill: var(--glow); filter: drop-shadow(0 0 4px var(--glow)); }
+.av-nova .nova-sat { fill: var(--glow); filter: drop-shadow(0 0 3px var(--glow)); }
+.av-nova .nova-ring { transform-origin: 60px 60px; }
+.av-nova .r1 { animation: nova-spin 9s linear infinite; }
+.av-nova .r2 { animation: nova-spin 13s linear infinite reverse; }
+@keyframes nova-spin { to { transform: rotate(360deg); } }
+.av-nova .nova-halo { animation: nova-breathe 3.4s ease-in-out infinite; transform-origin: 60px 60px; }
+@keyframes nova-breathe { 0%, 100% { transform: scale(0.94); opacity: 0.8; } 50% { transform: scale(1.04); opacity: 1; } }
+.av-nova .nova-talk { stroke: var(--glow); opacity: 0; transform-origin: 60px 60px; }
+.av-nova .nova-pupil { transition: transform 0.25s ease; transform-box: fill-box; transform-origin: center; }
+.av-nova .nova-lid { transform: translateY(-16px); transition: transform 0.3s ease; }
+.av-nova .nova-eye { transform-box: fill-box; transform-origin: center; animation: nova-blink 5s infinite; }
+@keyframes nova-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+[data-mood="excited"] .av-nova .nova-pupil { transform: scale(1.5); }
+[data-mood="excited"] .av-nova .nova-body, [data-mood="excited"] .av-nova .av-body { animation: av-hop 0.7s ease-in-out infinite; }
+[data-mood="thinking"] .av-nova .nova-pupil { transform: translate(5px, -5px); }
+[data-mood="listening"] .av-nova .nova-halo { animation: nova-breathe 0.9s ease-in-out infinite; }
+[data-mood="listening"] .av-nova .nova-pupil { transform: scale(1.3); }
+[data-mood="working"] .av-nova .r1 { animation-duration: 1.6s; }
+[data-mood="working"] .av-nova .r2 { animation-duration: 2.2s; }
+[data-mood="done"] .av-nova .nova-halo { animation: nova-breathe 1.2s ease-in-out 3; }
+[data-mood="done"] .av-nova .nova-pupil { transform: scale(0.8); }
+[data-mood="confused"] .av-nova .nova-pupil { animation: nova-wobble 1s ease-in-out infinite; }
+@keyframes nova-wobble { 0%, 100% { transform: translate(-4px, 0); } 50% { transform: translate(4px, 2px); } }
+[data-mood="error"] .av-nova .av-body { animation: av-shake 0.5s ease-in-out 2; }
+[data-mood="error"] .av-nova .nova-pupil { transform: scale(0.45); }
+[data-mood="sleepy"] .av-nova .nova-lid { transform: translateY(0); }
+[data-mood="sleepy"] .av-nova .nova-halo { opacity: 0.5; animation-duration: 6s; }
+[data-mood="sleepy"] .av-nova .av-body { animation-duration: 6s; }
+[data-talking="1"] .av-nova .nova-talk { opacity: 0.9; animation: nova-spin 2.5s linear infinite; }
+[data-talking="1"] .av-nova .nova-sphere { animation: nova-talk 0.35s ease-in-out infinite alternate; transform-origin: 60px 60px; }
+@keyframes nova-talk { from { transform: scale(0.97); } to { transform: scale(1.05); } }
+
+/* Floating reactions shared by both */
+[data-mood="sleepy"] .fx-z { animation: fx-rise 2.6s ease-in-out infinite; }
+[data-mood="sleepy"] .fx-z2 { animation-delay: 1.2s; }
+[data-mood="confused"] .fx-q, [data-mood="excited"] .fx-bang { opacity: 1; animation: fx-pop 1s ease-in-out infinite; }
+@keyframes fx-rise { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes fx-pop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-svg *, .av-svg { animation: none !important; }
+}
+
+/* ═════ Placement ═════ */
+/* Non-classic avatars replace the CSS face. The old face keeps its layout box so
+   the mic, mood label and menus do not shift. */
+html:not([data-avatar="classic"]) .pet-face,
+html:not([data-avatar="classic"]) .bot-avatar .avatar-face,
+html:not([data-avatar="classic"]) .bot-avatar .expression-emoji { visibility: hidden; }
+html[data-avatar="classic"] [data-avatar-art] { display: none; }
+
+.pet-stage [data-avatar-art] {
+  position: absolute; left: 50%; top: 50%; width: 108px; height: 108px;
+  transform: translate(-50%, -54%); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pet-stage.hovered [data-avatar-art] { transform: translate(-50%, -54%) scale(1.1); }
+.bot-avatar { position: relative; }
+.bot-avatar [data-avatar-art] { position: absolute; inset: -6px; }
+
+/* Settings preview cards */
+.avatar-card [data-avatar-art] { position: static; width: 96px; height: 96px; margin: 0 auto; }
