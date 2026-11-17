@@ -11,3 +11,4 @@ tools/*.py
 tools/registry.json
 
 desktop/node_modules/
+.jwt_secret.pem
